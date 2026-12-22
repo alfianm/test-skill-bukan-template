@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengkel Las Sinar Jaya · Pagar dan Kanopi Besi Sidoarjo</title>
+<meta name="description" content="Bengkel las di Sidoarjo untuk pagar dan kanopi besi. Survei dan gambar kerja gratis, garansi karat 2 tahun. Lihat contoh proyek dan harga per meter.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+  Arah A "Pagar Geser". Asal-usul warna:
+  --dasar    plester acian semen belum dicat, latar di hampir semua foto pagar
+  --teks     cat hitam doff, finishing pagar hollow paling umum
+  --sekunder seng galvanis
+  --garis    debu gerinda di lantai bengkel
+  --aksen    nyala busur las listrik; hanya tombol WhatsApp dan angka harga
+  --besi     batang hollow pada animasi pembuka (selalu gelap, juga di mode gelap)
+*/
+:root {
+  --dasar: #ECEAE5;
+  --permukaan: #E2DFD8;
+  --teks: #1E2225;
+  --sekunder: #5B6166;
+  --garis: #C9C6BF;
+  --aksen: #1F5FCC;
+  --aksen-teks: #FFFFFF;
+  --besi: #1E2225;
+  --pita: #1E2225;
+  --pita-teks: #ECEAE5;
+  --pita-sekunder: #A9AEB2;
+  --pita-garis: #3A4044;
+  --pita-aksen: #8DB0F0;
+
+  --f-isi: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-tangan: "Kalam", "Comic Neue", cursive;
+
+  /* skala 1,333 dari 17 px */
+  --t-kecil: 0.8125rem;
+  --t-isi: 1.0625rem;
+  --t-sedang: 1.416rem;
+  --t-besar: 1.888rem;
+  --t-judul: clamp(2.5rem, 9vw, 5.6rem);
+  --t-raksasa: clamp(4rem, 16vw, 8.4rem);
+
+  --r1: 0.5rem;
+  --r2: 1rem;
+  --r3: 1.5rem;
+  --r4: 2.5rem;
+  --r5: 4rem;
+  --r6: 6.5rem;
+
+  --sudut: 4px;
+  --bayangan: 0 1px 0 rgb(0 0 0 / 0.06), 0 10px 30px -14px rgb(0 0 0 / 0.35);
+  --masuk: cubic-bezier(.16, 1, .3, 1);
+  --lebar: 76rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dasar: #17191B;
+    --permukaan: #212427;
+    --teks: #E6E3DD;
+    --sekunder: #A3A8AC;
+    --garis: #34393D;
+    --aksen: #6E9BEA;
+    --aksen-teks: #0E1114;
+    --pita: #0F1112;
+    --pita-teks: #E6E3DD;
+    --pita-sekunder: #A3A8AC;
+    --pita-garis: #2C3134;
+    --pita-aksen: #8DB0F0;
+    --bayangan: 0 10px 30px -14px rgb(0 0 0 / 0.8);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--dasar);
+  color: var(--teks);
+  font-family: var(--f-isi);
+  font-size: var(--t-isi);
+  line-height: 1.55;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--aksen); outline-offset: 3px; border-radius: 2px; }
+.pita :focus-visible { outline-color: var(--pita-aksen); }
+
+.lewati {
+  position: absolute; left: var(--r2); top: -4rem;
+  background: var(--teks); color: var(--dasar);
+  padding: var(--r1) var(--r2); z-index: 50; text-decoration: none;
+}
+.lewati:focus { top: var(--r1); }
+
+.wadah { width: min(100% - 2rem, var(--lebar)); margin-inline: auto; }
+
+/* isian yang belum diberikan klien: harga, nomor, alamat */
+.isian {
+  border-bottom: 2px dashed currentColor;
+  opacity: 0.85;
+}
+
+/* ---------- tombol ---------- */
+.tombol {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  min-height: 3rem; padding: 0.8rem 1.3rem;
+  background: var(--aksen); color: var(--aksen-teks);
+  font: 700 var(--t-isi)/1.1 var(--f-isi);
+  text-decoration: none; border: 0; border-radius: var(--sudut);
+  cursor: pointer;
+  transition: transform 180ms var(--masuk), filter 180ms ease;
+}
+.tombol:hover { filter: brightness(1.08); }
+.tombol:active { transform: translateY(1px); }
+.tombol svg { width: 1.25em; height: 1.25em; flex: none; }
+.tombol-kecil { min-height: 2.5rem; padding: 0.5rem 0.9rem; font-size: var(--t-kecil); }
+.pita .tombol { background: var(--pita-aksen); color: #0E1114; }
+
+.tautan {
+  font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px;
+  transition: color 180ms ease;
+}
+.tautan:hover { color: var(--aksen); }
+
+/* ---------- kepala ---------- */
+.kepala {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--dasar);
+  border-bottom: 1px solid var(--garis);
+}
+.kepala .wadah { display: flex; align-items: center; justify-content: space-between; gap: var(--r2); min-height: 3.75rem; }
+.merek { text-decoration: none; line-height: 1; }
+.merek b { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; }
+.merek span { font-size: var(--t-kecil); color: var(--sekunder); }
+
+/* ---------- foto & placeholder ---------- */
+/* Placeholder = brief foto. Saat foto ada, ganti .foto-kosong dengan
+   <img src="foto/xx.jpg" alt="..." width="800" height="1000" loading="lazy">. */
+.foto {
+  position: relative; margin: 0; overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--permukaan);
+  border-radius: var(--sudut);
+}
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+.foto-kosong {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem;
+  padding: var(--r2);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 26px, color-mix(in srgb, var(--garis) 70%, transparent) 26px 28px),
+    linear-gradient(transparent 60%, color-mix(in srgb, var(--garis) 55%, transparent) 60% calc(60% + 2px), transparent calc(60% + 2px)),
+    var(--permukaan);
+  color: var(--sekunder);
+  font-size: var(--t-kecil);
+  line-height: 1.4;
+}
+.foto-kosong strong { color: var(--teks); font-weight: 700; }
+.foto-kosong p { max-width: 34ch; background: var(--dasar); padding: 0.5rem 0.65rem; border-radius: var(--sudut); }
+
+/* catatan spidol di atas foto, seperti tukang menandai ukuran di besi */
+.spidol {
+  position: absolute; left: var(--r2); top: var(--r2);
+  font-family: var(--f-tangan); font-weight: 700;
+  font-size: 1.15rem; line-height: 1.1;
+  color: #1E2225;
+  background: #F5F3EE;
+  padding: 0.2rem 0.55rem 0.1rem;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.12);
+}
+
+/* ---------- pembuka ---------- */
+.pembuka { padding-block: var(--r3) var(--r5); }
+.pembuka-grid { display: grid; gap: var(--r3); }
+.pembuka .foto { aspect-ratio: 4 / 5; }
+.pembuka .foto-kosong { justify-content: flex-start; padding-top: var(--r4); }
+.pembuka .spidol { font-size: 1.45rem; top: auto; bottom: 34%; left: auto; right: var(--r2); transform: rotate(3deg); }
+.pembuka h1 {
+  font-size: var(--t-judul); font-weight: 800; letter-spacing: -0.04em;
+  margin-top: calc(var(--r5) * -1); position: relative; z-index: 2;
+  max-width: 13ch;
+}
+.pembuka h1 span { background: var(--dasar); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding-right: 0.15em; }
+.pembuka-isi > p { margin-top: var(--r2); max-width: 36ch; font-size: 1.15rem; color: var(--sekunder); }
+.pembuka-isi > p b { color: var(--teks); }
+.pembuka-aksi { display: flex; flex-wrap: wrap; align-items: center; gap: var(--r2) var(--r3); margin-top: var(--r3); }
+
+/* pagar geser: batang hollow menutup foto, lalu bergeser ke kanan saat halaman dibuka */
+.pagar-geser { display: none; }
+.js .pagar-geser {
+  display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(var(--besi) 0 0) top 9% left 0 / 100% 10px no-repeat,
+    linear-gradient(var(--besi) 0 0) bottom 9% left 0 / 100% 10px no-repeat,
+    repeating-linear-gradient(90deg, var(--besi) 0 16px, transparent 16px 38px);
+  animation: geser 1.25s var(--masuk) 0.25s both;
+}
+@keyframes geser {
+  from { transform: translateX(0); }
+  to { transform: translateX(102%); }
+}
+
+/* ---------- section umum ---------- */
+.bagian { padding-block: var(--r5); }
+.bagian-kepala { display: grid; gap: var(--r1); margin-bottom: var(--r3); }
+.bagian-kepala h2 { font-size: var(--t-besar); font-weight: 800; }
+.bagian-kepala p { color: var(--sekunder); max-width: 46ch; }
+
+/* ---------- contoh proyek ---------- */
+.saringan { display: flex; gap: var(--r1); flex-wrap: wrap; margin-bottom: var(--r3); }
+.chip {
+  font: 500 var(--t-kecil)/1 var(--f-isi);
+  min-height: 2.5rem; padding: 0.55rem 0.95rem;
+  background: transparent; color: var(--teks);
+  border: 1.5px solid var(--garis); border-radius: 999px; cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.chip:hover { border-color: var(--teks); }
+.chip[aria-pressed="true"] { background: var(--teks); color: var(--dasar); border-color: var(--teks); }
+.chip span { color: inherit; opacity: 0.7; margin-left: 0.25rem; }
+
+.galeri {
+  list-style: none; margin: 0; padding: 0 0 var(--r2);
+  display: grid; grid-auto-flow: column; grid-auto-columns: 78%;
+  gap: var(--r2);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 1rem;
+  scrollbar-width: thin;
+}
+.galeri li { scroll-snap-align: start; }
+.galeri li[hidden] { display: none; }
+.kartu { position: relative; }
+.kartu .foto { transition: box-shadow 220ms ease; }
+.kartu:hover .foto { box-shadow: var(--bayangan); }
+.buka {
+  padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: zoom-in;
+}
+.buka::after { content: ""; position: absolute; inset: 0; }
+.kartu:has(.buka:focus-visible) .foto { outline: 3px solid var(--aksen); outline-offset: 3px; }
+.kartu-teks { display: flex; justify-content: space-between; gap: var(--r1); margin-top: 0.7rem; align-items: baseline; }
+.kartu-teks h3 { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.kartu-teks small { display: block; color: var(--sekunder); font-size: var(--t-kecil); margin-top: 0.15rem; }
+.kartu-teks .harga { font-weight: 700; color: var(--aksen); white-space: nowrap; font-size: var(--t-kecil); }
+.galeri-catatan { margin-top: var(--r1); color: var(--sekunder); font-size: var(--t-kecil); }
+.galeri-kosong { padding: var(--r3); border: 1.5px dashed var(--garis); border-radius: var(--sudut); color: var(--sekunder); }
+
+/* ---------- harga ---------- */
+.pita { background: var(--pita); color: var(--pita-teks); }
+.pita .bagian-kepala p { color: var(--pita-sekunder); }
+.harga-grid { display: grid; gap: var(--r4); }
+.harga-kelompok h3 {
+  font-family: var(--f-tangan); font-weight: 700; font-size: 1.6rem; letter-spacing: 0;
+  color: var(--pita-teks); margin-bottom: var(--r1);
+}
+.daftar-harga { list-style: none; margin: 0; padding: 0; }
+.daftar-harga li {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.15rem var(--r2);
+  padding-block: var(--r2); border-top: 1px solid var(--pita-garis);
+}
+.daftar-harga li:last-child { border-bottom: 1px solid var(--pita-garis); }
+.daftar-harga b { font-size: 1.1rem; }
+.daftar-harga small { grid-column: 1; color: var(--pita-sekunder); font-size: var(--t-kecil); }
+.daftar-harga .nilai {
+  grid-row: 1 / span 2; grid-column: 2; align-self: center; text-align: right;
+  font-size: var(--t-sedang); font-weight: 800; color: var(--pita-aksen);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.daftar-harga .nilai span { font-size: var(--t-kecil); font-weight: 500; color: var(--pita-sekunder); }
+.harga-catatan { display: grid; gap: var(--r2); margin-top: var(--r4); }
+.harga-catatan p { color: var(--pita-sekunder); max-width: 52ch; }
+.garansi {
+  display: flex; align-items: baseline; gap: var(--r2);
+  padding-top: var(--r3); border-top: 2px solid var(--pita-teks);
+}
+.garansi b { font-size: var(--t-raksasa); font-weight: 800; line-height: 0.8; letter-spacing: -0.06em; }
+.garansi p { color: var(--pita-teks); font-size: 1.15rem; font-weight: 500; max-width: 18ch; }
+
+/* ---------- alur ---------- */
+.alur { list-style: none; margin: 0; padding: 0; counter-reset: langkah; display: grid; }
+.alur li {
+  counter-increment: langkah;
+  display: grid; grid-template-columns: 4.2rem 1fr; gap: var(--r2);
+  padding-block: var(--r3); border-top: 1px solid var(--garis);
+  position: relative;
+}
+.alur li::before {
+  content: counter(langkah);
+  font-size: 4.2rem; font-weight: 800; line-height: 0.8; letter-spacing: -0.06em;
+  color: var(--teks);
+}
+.alur h3 { font-size: var(--t-sedang); font-weight: 700; letter-spacing: -0.02em; }
+.alur p { color: var(--sekunder); margin-top: 0.4rem; max-width: 44ch; }
+.alur .gratis {
+  display: inline-block; margin-left: 0.4rem;
+  font-family: var(--f-tangan); font-weight: 700; font-size: 1.2rem; letter-spacing: 0;
+  color: var(--aksen);
+  padding: 0 0.45rem; border: 2px solid currentColor; border-radius: 50% 45% 55% 50% / 55% 50% 50% 45%;
+  transform: rotate(-4deg); vertical-align: 0.15em;
+}
+
+/* ---------- kontak ---------- */
+.kontak { padding-block: var(--r5) var(--r4); }
+.kontak h2 { font-size: var(--t-judul); font-weight: 800; letter-spacing: -0.04em; max-width: 12ch; }
+.kontak-isi { display: grid; gap: var(--r4); }
+.kontak-isi > div > p { margin-top: var(--r2); color: var(--pita-sekunder); max-width: 40ch; font-size: 1.1rem; }
+.kontak .tombol { margin-top: var(--r3); font-size: 1.15rem; min-height: 3.5rem; padding-inline: 1.6rem; }
+.kontak dl { margin: 0; display: grid; gap: var(--r2); }
+.kontak dt { font-size: var(--t-kecil); color: var(--pita-sekunder); }
+.kontak dd { margin: 0.15rem 0 0; font-size: 1.1rem; font-weight: 500; }
+.kaki {
+  margin-top: var(--r5); padding-top: var(--r2); border-top: 1px solid var(--pita-garis);
+  font-size: var(--t-kecil); color: var(--pita-sekunder);
+}
+
+/* ---------- lightbox ---------- */
+.lihat {
+  width: min(100% - 2rem, 34rem); max-height: calc(100dvh - 2rem);
+  padding: 0; border: 0; border-radius: var(--sudut);
+  background: var(--dasar); color: var(--teks);
+  overflow: auto;
+}
+.lihat::backdrop { background: rgb(15 17 18 / 0.82); }
+.lihat .foto { border-radius: 0; }
+.lihat-isi { padding: var(--r2) var(--r2) var(--r3); display: grid; gap: var(--r2); }
+.lihat-isi h3 { font-size: var(--t-sedang); }
+.lihat-isi p { color: var(--sekunder); }
+.tutup {
+  position: absolute; top: var(--r1); right: var(--r1); z-index: 4;
+  width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
+  background: var(--dasar); color: var(--teks); border: 0; border-radius: 50%; cursor: pointer;
+  transition: transform 160ms var(--masuk);
+}
+.tutup:hover { transform: scale(1.06); }
+.tutup svg { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- pemunculan ringan ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .muncul { opacity: 0; transform: translateY(10px); transition: opacity 380ms ease, transform 380ms var(--masuk); transition-delay: calc(var(--i, 0) * 60ms); }
+  .js .muncul.tampak { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .pagar-geser { display: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ---------- layar lebar ---------- */
+@media (min-width: 760px) {
+  .galeri { grid-auto-columns: 42%; }
+  .harga-grid { grid-template-columns: 1fr 1fr; gap: var(--r5); }
+  .harga-catatan { grid-template-columns: 1.2fr 1fr; align-items: end; gap: var(--r5); }
+  .alur { grid-template-columns: 1fr 1fr; column-gap: var(--r5); }
+  .kontak-isi { grid-template-columns: 1.4fr 1fr; align-items: end; }
+}
+@media (min-width: 1040px) {
+  .pembuka { padding-block: var(--r4) var(--r6); }
+  .pembuka-grid { grid-template-columns: 0.9fr 1.1fr; align-items: end; gap: 0; }
+  .pembuka .foto { grid-column: 2; grid-row: 1; aspect-ratio: 4 / 4.4; }
+  .pembuka-isi { grid-column: 1; grid-row: 1; position: relative; z-index: 2; padding-bottom: var(--r4); }
+  .pembuka h1 { margin-top: 0; margin-right: -14rem; max-width: 12ch; font-size: clamp(4.6rem, 7.4vw, 6.6rem); }
+  .galeri { grid-auto-flow: row dense; grid-template-columns: repeat(4, 1fr); overflow: visible; padding-bottom: 0; row-gap: var(--r3); }
+  .galeri li.utama { grid-column: span 2; grid-row: span 2; }
+  .galeri li.utama .foto { aspect-ratio: auto; height: calc(100% - 3.5rem); min-height: 20rem; }
+  .galeri li.utama .kartu { height: 100%; }
+  .galeri li.utama .kartu-teks h3 { font-size: var(--t-sedang); }
+  .bagian { padding-block: var(--r6); }
+  .alur { grid-template-columns: repeat(4, 1fr); column-gap: var(--r3); }
+  .alur li { grid-template-columns: 1fr; border-top-width: 2px; border-top-color: var(--teks); }
+  .alur li::before { font-size: 6rem; }
+}
+</style>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+
+<header class="kepala">
+  <div class="wadah">
+    <a class="merek" href="#isi">
+      <b>Sinar Jaya</b>
+      <span>Bengkel Las · Sidoarjo</span>
+    </a>
+    <!-- Ganti 62XXXXXXXXXX dengan nomor WA bengkel di semua tautan wa.me -->
+    <a class="tombol tombol-kecil" href="https://wa.me/62XXXXXXXXXX?text=Halo%20Sinar%20Jaya%2C%20saya%20mau%20tanya%20pagar%2Fkanopi." data-wa>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="isi">
+
+  <!-- 1. Pembuka -->
+  <section class="pembuka" aria-labelledby="judul-pembuka">
+    <div class="wadah pembuka-grid">
+      <figure class="foto">
+        <div class="foto-kosong">
+          <p><strong>Foto pembuka, 4:5.</strong> Pagar hollow hitam terpasang, dipotret dari seberang jalan setinggi dada, siang tanpa bayangan keras. Seluruh lebar pagar masuk bingkai, sedikit dinding rumah di atasnya.</p>
+        </div>
+        <span class="spidol" aria-hidden="true">hollow 4×4 · 9 m</span>
+        <span class="pagar-geser" aria-hidden="true"></span>
+      </figure>
+      <div class="pembuka-isi">
+        <h1 id="judul-pembuka"><span>Pagar dan kanopi besi, diukur dulu di rumah Anda.</span></h1>
+        <p>Bengkel las di Sidoarjo. <b>Survei dan gambar kerja gratis</b> sebelum Anda memutuskan, dan setiap pekerjaan bergaransi karat 2 tahun.</p>
+        <div class="pembuka-aksi">
+          <a class="tombol" href="https://wa.me/62XXXXXXXXXX?text=Halo%20Sinar%20Jaya%2C%20saya%20mau%20minta%20survei.%20Lokasi%3A%20...%20Perkiraan%20panjang%3A%20...%20m" data-wa>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Minta survei lewat WhatsApp
+          </a>
+          <a class="tautan" href="#harga">Lihat harga per meter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Contoh proyek -->
+  <section class="bagian" id="proyek" aria-labelledby="judul-proyek">
+    <div class="wadah">
+      <div class="bagian-kepala">
+        <h2 id="judul-proyek">Contoh proyek</h2>
+        <p>Pilihan dari 40 pagar dan kanopi yang sudah kami pasang. Ketuk foto untuk melihat lebih besar.</p>
+      </div>
+
+      <div class="saringan" role="group" aria-label="Saring proyek">
+        <button class="chip" type="button" data-saring="semua" aria-pressed="true">Semua<span data-hitung="semua"></span></button>
+        <button class="chip" type="button" data-saring="pagar" aria-pressed="false">Pagar<span data-hitung="pagar"></span></button>
+        <button class="chip" type="button" data-saring="kanopi" aria-pressed="false">Kanopi<span data-hitung="kanopi"></span></button>
+      </div>
+
+      <!-- Isi proyek di bawah adalah CONTOH. Ganti judul, kecamatan, ukuran, dan harga dengan data foto asli. -->
+      <ul class="galeri" id="galeri" aria-live="polite">
+        <li data-jenis="pagar" class="muncul utama">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 01.</strong> Tampak depan pagar penuh, pagar tertutup.</p></div>
+              <span class="spidol" aria-hidden="true">9 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Pagar hollow minimalis</button></h3><small>Candi</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="pagar" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 02.</strong> Pagar setengah terbuka, roda dan rel bawah kelihatan.</p></div>
+              <span class="spidol" aria-hidden="true">geser · 6 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Pagar geser dengan rel bawah</button></h3><small>Buduran</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="kanopi" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 03.</strong> Dari bawah kanopi ke arah jalan, rangka dan atap kelihatan.</p></div>
+              <span class="spidol" aria-hidden="true">4 × 6 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Kanopi alderon, rangka hollow</button></h3><small>Tanggulangin</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="pagar" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 04.</strong> Pagar horizontal, foto agak menyamping supaya celah antarbatang terbaca.</p></div>
+              <span class="spidol" aria-hidden="true">horizontal · 12 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Pagar hollow horizontal, cat abu</button></h3><small>Gedangan</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="kanopi" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 05.</strong> Siang hari dari bawah, cahaya tembus atap bening.</p></div>
+              <span class="spidol" aria-hidden="true">3 × 5 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Kanopi polycarbonate bening</button></h3><small>Wonoayu</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="pagar" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 06.</strong> Dekat ke panel motif, tangan atau benda lain untuk skala.</p></div>
+              <span class="spidol" aria-hidden="true">plat laser · 5 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Pagar plat laser motif</button></h3><small>Waru</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="kanopi" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 07.</strong> Carport dengan dua mobil terparkir di bawahnya.</p></div>
+              <span class="spidol" aria-hidden="true">carport · 6 × 6 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Kanopi carport dua mobil</button></h3><small>Sidoarjo Kota</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="pagar" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 08.</strong> Pagar samping rumah dari ujung, garis lurus ke belakang.</p></div>
+              <span class="spidol" aria-hidden="true">hollow 4×8 · 15 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Pagar tinggi samping rumah</button></h3><small>Sukodono</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="kanopi" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 09.</strong> Atap spandek dari samping, talang dan sambungan kelihatan.</p></div>
+              <span class="spidol" aria-hidden="true">5 × 7 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Kanopi spandek pasir</button></h3><small>Porong</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="pagar" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 10.</strong> Pagar dengan pintu orang terbuka, engsel kelihatan.</p></div>
+              <span class="spidol" aria-hidden="true">+ pintu kecil · 7 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Pagar dengan pintu orang</button></h3><small>Taman</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="kanopi" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 11.</strong> Teras belakang, sore hari, warna bronze atap terlihat.</p></div>
+              <span class="spidol" aria-hidden="true">3 × 4 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Kanopi teras, polycarbonate bronze</button></h3><small>Tulangan</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+        <li data-jenis="pagar" class="muncul">
+          <article class="kartu">
+            <figure class="foto">
+              <div class="foto-kosong"><p><strong>Foto 12.</strong> Pagar cat motif kayu, dekat sampai serat catnya terbaca.</p></div>
+              <span class="spidol" aria-hidden="true">motif kayu · 8 m</span>
+            </figure>
+            <div class="kartu-teks"><div><h3><button class="buka" type="button" aria-haspopup="dialog">Pagar hollow cat motif kayu</button></h3><small>Krian</small></div><span class="harga">Rp <span class="isian">…</span>/m</span></div>
+          </article>
+        </li>
+      </ul>
+      <p class="galeri-kosong" id="galeri-kosong" hidden>Belum ada contoh untuk jenis ini. Kirim pertanyaan lewat WhatsApp, kami kirimkan foto proyek yang mirip.</p>
+    </div>
+  </section>
+
+  <!-- 3. Harga per meter -->
+  <section class="bagian pita" id="harga" aria-labelledby="judul-harga">
+    <div class="wadah">
+      <div class="bagian-kepala">
+        <h2 id="judul-harga">Harga per meter</h2>
+        <p>Harga per meter lari untuk tiap jenis. Ketuk foto proyek di atas untuk melihat model yang sama.</p>
+      </div>
+
+      <!-- Angka harga diisi dari daftar harga bengkel. -->
+      <div class="harga-grid">
+        <div class="harga-kelompok">
+          <h3>Pagar</h3>
+          <ul class="daftar-harga">
+            <li><b>Pagar hollow minimalis</b><small>Hollow 4×4, batang tegak atau horizontal</small><span class="nilai">Rp <span class="isian">…</span> <span>/m</span></span></li>
+            <li><b>Pagar geser</b><small>Hollow, roda dan rel bawah</small><span class="nilai">Rp <span class="isian">…</span> <span>/m</span></span></li>
+            <li><b>Pagar plat laser motif</b><small>Rangka hollow, panel plat motif</small><span class="nilai">Rp <span class="isian">…</span> <span>/m</span></span></li>
+          </ul>
+        </div>
+        <div class="harga-kelompok">
+          <h3>Kanopi</h3>
+          <ul class="daftar-harga">
+            <li><b>Kanopi alderon</b><small>Rangka hollow, atap UPVC alderon</small><span class="nilai">Rp <span class="isian">…</span> <span>/m</span></span></li>
+            <li><b>Kanopi polycarbonate</b><small>Bening, bronze, atau biru</small><span class="nilai">Rp <span class="isian">…</span> <span>/m</span></span></li>
+            <li><b>Kanopi spandek</b><small>Spandek pasir atau polos</small><span class="nilai">Rp <span class="isian">…</span> <span>/m</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="harga-catatan">
+        <p>Harga akhir keluar setelah survei, karena ukuran di lokasi, tebal besi, dan pilihan cat memengaruhi total. Survei dan gambar kerja tidak dipungut biaya, dan Anda tidak wajib lanjut.</p>
+        <div class="garansi">
+          <b>2</b>
+          <p>tahun garansi karat untuk setiap pekerjaan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Alur pesan -->
+  <section class="bagian" id="alur" aria-labelledby="judul-alur">
+    <div class="wadah">
+      <div class="bagian-kepala">
+        <h2 id="judul-alur">Alur pesan</h2>
+        <p>Empat langkah dari pesan pertama sampai pagar terpasang.</p>
+      </div>
+      <ol class="alur">
+        <li class="muncul" style="--i:0">
+          <div><h3>Kirim pesan WhatsApp</h3><p>Foto depan rumah, lokasi, dan perkiraan panjang pagar atau luas kanopi.</p></div>
+        </li>
+        <li class="muncul" style="--i:1">
+          <div><h3>Survei di lokasi <span class="gratis">gratis</span></h3><p>Kami datang, mengukur, dan mengecek kondisi dinding serta lantai tempat pagar dipasang.</p></div>
+        </li>
+        <li class="muncul" style="--i:2">
+          <div><h3>Gambar kerja dan harga akhir <span class="gratis">gratis</span></h3><p>Anda menerima gambar dengan ukuran, model, dan total harga. Ubah sampai cocok.</p></div>
+        </li>
+        <li class="muncul" style="--i:3">
+          <div><h3>Dibuat di bengkel, dipasang</h3><p>Besi dicat dasar anti karat sebelum finishing, lalu dipasang. Setiap pekerjaan bergaransi karat 2 tahun.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Kontak WhatsApp -->
+  <section class="kontak pita" id="kontak" aria-labelledby="judul-kontak">
+    <div class="wadah">
+      <div class="kontak-isi">
+        <div>
+          <h2 id="judul-kontak">Kirim foto depan rumah Anda.</h2>
+          <p>Sertakan lokasi dan perkiraan panjangnya. Kami balas dengan jadwal survei.</p>
+          <a class="tombol" href="https://wa.me/62XXXXXXXXXX?text=Halo%20Sinar%20Jaya%2C%20saya%20mau%20minta%20survei.%20Lokasi%3A%20...%20Perkiraan%20panjang%3A%20...%20m" data-wa>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Chat WhatsApp
+          </a>
+        </div>
+        <dl>
+          <div><dt>WhatsApp</dt><dd><span class="isian">0812-xxxx-xxxx</span></dd></div>
+          <div><dt>Bengkel</dt><dd><span class="isian">Alamat bengkel</span>, Sidoarjo</dd></div>
+          <div><dt>Jam buka</dt><dd><span class="isian">Hari dan jam</span></dd></div>
+        </dl>
+      </div>
+      <footer class="kaki">© 2026 Bengkel Las Sinar Jaya, Sidoarjo</footer>
+    </div>
+  </section>
+</main>
+
+<dialog class="lihat" id="lihat" aria-labelledby="lihat-judul">
+  <button class="tutup" type="button" aria-label="Tutup" data-tutup>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <div id="lihat-foto"></div>
+  <div class="lihat-isi">
+    <div><h3 id="lihat-judul"></h3><p id="lihat-ket"></p></div>
+    <a class="tombol" id="lihat-wa" href="https://wa.me/62XXXXXXXXXX?text=Halo%20Sinar%20Jaya%2C%20saya%20mau%20tanya%20model%20pagar%2Fkanopi." data-wa>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      Tanya model ini lewat WhatsApp
+    </a>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const NOMOR_WA = '62XXXXXXXXXX'; // ganti dengan nomor WA bengkel
+  const galeri = document.getElementById('galeri');
+  const butir = [...galeri.children];
+  const kosong = document.getElementById('galeri-kosong');
+  const chip = [...document.querySelectorAll('[data-saring]')];
+
+  // hitungan di chip saringan
+  const hitung = { semua: butir.length };
+  butir.forEach(li => { hitung[li.dataset.jenis] = (hitung[li.dataset.jenis] || 0) + 1; });
+  document.querySelectorAll('[data-hitung]').forEach(s => { s.textContent = ' ' + (hitung[s.dataset.hitung] || 0); });
+
+  chip.forEach(c => c.addEventListener('click', () => {
+    const jenis = c.dataset.saring;
+    chip.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    let ada = 0;
+    butir.forEach(li => {
+      const cocok = jenis === 'semua' || li.dataset.jenis === jenis;
+      li.hidden = !cocok;
+      li.classList.toggle('utama', cocok && ada === 0);
+      if (cocok) { ada++; li.classList.add('tampak'); }
+    });
+    kosong.hidden = ada > 0;
+    galeri.scrollTo({ left: 0 });
+  }));
+
+  // lightbox
+  const dlg = document.getElementById('lihat');
+  const wadahFoto = document.getElementById('lihat-foto');
+  const judul = document.getElementById('lihat-judul');
+  const ket = document.getElementById('lihat-ket');
+  const waLihat = document.getElementById('lihat-wa');
+  let asal = null;
+
+  galeri.addEventListener('click', e => {
+    const tombol = e.target.closest('.buka');
+    if (!tombol) return;
+    const kartu = tombol.closest('.kartu');
+    asal = tombol;
+    const foto = kartu.querySelector('.foto').cloneNode(true);
+    wadahFoto.replaceChildren(foto);
+    const nama = kartu.querySelector('h3').textContent;
+    const lokasi = kartu.querySelector('small').textContent;
+    const catatan = kartu.querySelector('.spidol')?.textContent || '';
+    judul.textContent = nama;
+    ket.textContent = `${lokasi} · ${catatan} · ${kartu.querySelector('.harga').textContent}`;
+    const pesan = `Halo Sinar Jaya, saya tertarik model seperti "${nama}" (${lokasi}). Lokasi saya: ... Perkiraan panjang: ... m`;
+    waLihat.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('[data-tutup]')) dlg.close();
+  });
+  dlg.addEventListener('close', () => { asal?.focus(); });
+
+  // pemunculan ringan saat masuk layar, sekali saja
+  const muncul = document.querySelectorAll('.muncul');
+  galeri.querySelectorAll('.muncul').forEach((li, i) => li.style.setProperty('--i', i % 4));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entri => {
+      entri.forEach(x => { if (x.isIntersecting) { x.target.classList.add('tampak'); io.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    muncul.forEach(el => io.observe(el));
+  } else {
+    muncul.forEach(el => el.classList.add('tampak'));
+  }
+})();
+</script>
+</body>
+</html>
